@@ -10,7 +10,7 @@ Keyword: TextCNN, Text classification, Sentiment analysis
 
 ## Usage
 ### 0. Installation
-Tested with Python 3.10.
+Tested with Python 3.10 on macOS (CPU).
 ```
 $ pip install -r requirements.txt
 ```

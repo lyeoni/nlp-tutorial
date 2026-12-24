@@ -68,7 +68,7 @@ Below image is in [Jay Alammar's blog post](http://jalammar.github.io/visualizin
 ## Usage
 
 ### 0. Installation
-Tested with Python 3.10.
+Tested with Python 3.10 on macOS (CPU).
 ```
 $ pip install -r requirements.txt
 ```

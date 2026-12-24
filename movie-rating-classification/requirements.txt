@@ -1,4 +1,4 @@
-# Tested with Python 3.10
+# Tested with Python 3.10 on macOS (CPU)
 # 2.15 is the last TensorFlow release that ships Keras 2
 tensorflow==2.15.1
 numpy==1.26.4

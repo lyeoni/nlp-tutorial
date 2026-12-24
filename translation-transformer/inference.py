@@ -12,6 +12,8 @@ def main(args):
 
     # Load model
     device = 'cuda' if torch.cuda.is_available() and not args.no_cuda else 'cpu'
+    # trainer.py saves the whole model object, so weights_only=False is required.
+    # Load only files that you trust.
     model = torch.load(args.model, map_location=device, weights_only=False)
     model.eval()
 

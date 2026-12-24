@@ -129,7 +129,7 @@ if __name__=='__main__':
                          ).to(device)
     
     # load trained model parameters
-    model.load_state_dict(torch.load(config.model, map_location=device, weights_only=False))
+    model.load_state_dict(torch.load(config.model, map_location=device))
 
     # evaluate
     evaluateiters(data, model, tokenizer)
