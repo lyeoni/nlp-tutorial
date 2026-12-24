@@ -47,7 +47,7 @@ Model architecture can be defined as follows:
 
 ### 1. Build Corpus
 #### Download news category dataset from Kaggle
-News Category Dataset contains around 200k news headlines/short descriptions from the year 2012 to 2018 obatined from HuffPost. Download this dataset from [Kaggle](https://www.kaggle.com/rmisra/news-category-dataset), unzip into the `corpus` directory.
+News Category Dataset contains around 200k news headlines/short descriptions from the year 2012 to 2018 obatined from HuffPost. Download this dataset from [Kaggle](https://www.kaggle.com/rmisra/news-category-dataset), unzip into the `corpus` directory. Kaggle now provides a newer version (`News_Category_Dataset_v3.json`), so use that file name in the commands below. The numbers on this page come from the older `v2` file.
 ```
 $ mkdir corpus
 $ unzip news-category-dataset.zip -d corpus
@@ -124,6 +124,7 @@ Loading 39452 word vectors(dim=100)...
 Vocabulary size:  42765
 Vocabulary saved to skipgram.vocab.train.pkl
 ```
+For CBoW, use `cbow.vec` and `cbow.vocab.train.pkl` instead.
 
 <br>
 

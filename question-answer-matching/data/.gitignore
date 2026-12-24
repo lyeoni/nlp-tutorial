@@ -1,5 +1,4 @@
 # Downloaded by download_data.sh and preprocessing.py
 Posts.xml
-*.7z
-glove.tmp/
 glove.6B.*
+tmp.*/

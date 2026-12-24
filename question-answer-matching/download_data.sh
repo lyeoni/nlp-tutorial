@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 URL=https://archive.org/download/stackexchange/travel.stackexchange.com.7z
-ARCHIVE=data/travel.stackexchange.com.7z
 
-if [ -f data/Posts.xml ]; then
+# Older checkouts can hold a Git LFS pointer instead of the data, so check the content.
+if grep -q -m 1 '<row ' data/Posts.xml 2> /dev/null; then
     echo "data/Posts.xml already exists. Delete it to download again."
     exit 0
 fi
@@ -17,16 +17,16 @@ if ! command -v 7z > /dev/null && ! command -v bsdtar > /dev/null; then
     exit 1
 fi
 
-# Extract to a temporary folder first, so an interrupted run does not leave a partial file.
-mkdir -p data/posts.tmp
-curl -L --fail --retry 3 -o "$ARCHIVE" "$URL"
-if command -v 7z > /dev/null; then
-    7z e -y -odata/posts.tmp "$ARCHIVE" Posts.xml
-else
-    bsdtar -xf "$ARCHIVE" -C data/posts.tmp Posts.xml
-fi
-mv data/posts.tmp/Posts.xml data/Posts.xml
+# Work in a temporary folder, so an interrupted run does not leave a partial Posts.xml.
+mkdir -p data
+TMP=$(mktemp -d data/tmp.XXXXXX)
+trap 'rm -rf "$TMP"' EXIT
 
-rmdir data/posts.tmp
-rm "$ARCHIVE"
+curl -L --fail --retry 3 -o "$TMP/travel.7z" "$URL"
+if command -v 7z > /dev/null; then
+    7z e -y -o"$TMP" "$TMP/travel.7z" Posts.xml
+else
+    bsdtar -xf "$TMP/travel.7z" -C "$TMP" Posts.xml
+fi
+mv "$TMP/Posts.xml" data/Posts.xml
 ls -lh data/Posts.xml

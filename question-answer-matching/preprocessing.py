@@ -1,13 +1,17 @@
 import os
 import re
 import argparse
+import tempfile
 import unicodedata
+import urllib.request
+import zipfile
 import numpy as np
 import pandas as pd
 import dataLoader as loader
 import embedding as embed
 
 GLOVE = 'glove.6B.100d.txt'
+GLOVE_URL = 'https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip'
 
 def argparser():
     p = argparse.ArgumentParser()
@@ -99,18 +103,15 @@ def compute_tf_idf(input):
 
 def download_glove():
     if not os.path.exists('data/{}'.format(GLOVE)):
-        import wget
-        import zipfile
         # The official archive (862MB) holds all dimensions. Only the 100d file is kept.
-        archive = 'data/glove.6B.zip'
-        if not os.path.exists(archive):
-            wget.download('https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip', archive)
-        # Extract to a temporary folder first, so an interrupted run does not leave a partial file.
-        with zipfile.ZipFile(archive) as f:
-            f.extract(GLOVE, 'data/glove.tmp')
-        os.replace('data/glove.tmp/{}'.format(GLOVE), 'data/{}'.format(GLOVE))
-        os.rmdir('data/glove.tmp')
-        os.remove(archive)
+        # Work in a temporary folder, so an interrupted run does not leave a partial file.
+        print('[Glove] Downloading 862MB...')
+        with tempfile.TemporaryDirectory(prefix='tmp.', dir='data') as tmp:
+            archive = os.path.join(tmp, 'glove.6B.zip')
+            urllib.request.urlretrieve(GLOVE_URL, archive)
+            with zipfile.ZipFile(archive) as f:
+                f.extract(GLOVE, tmp)
+            os.replace(os.path.join(tmp, GLOVE), 'data/{}'.format(GLOVE))
         print('[Glove] Downloaded to : data/{}'.format(GLOVE))
 
 def preprocessing(input, clean_drop=False):
