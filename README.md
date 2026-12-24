@@ -13,6 +13,13 @@ A list of NLP(Natural Language Processing) tutorials built on PyTorch.
 ## Table of Contents
 A step-by-step tutorial on how to implement and adapt to the simple real-word NLP task.
 
+Trained weights and word vectors are not stored on `master`. Download them from the [v1.0.0](https://github.com/lyeoni/nlp-tutorial/releases/tag/v1.0.0) tag when you need them:
+```
+$ git clone --depth 1 https://github.com/lyeoni/nlp-tutorial.git
+$ python download_weights.py --list
+$ python download_weights.py neural-machine-translation/nmt
+```
+
 
 ### Text Classification
 

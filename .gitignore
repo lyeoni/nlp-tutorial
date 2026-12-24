@@ -1,0 +1,5 @@
+# Trained weights and word vectors (see download_weights.py)
+*.pth
+*.npy
+*.vec
+*.part

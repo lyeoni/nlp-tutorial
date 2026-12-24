@@ -134,6 +134,8 @@ optional arguments:
                         Dropout ratio. Default=.1
 ```
 
+The trained models used on this page can be downloaded with `python download_weights.py neural-machine-translation` from the repository root.
+
 example usage:
 ```
 $ python evaluate.py --encoder trained_model_parameters/encoder-n_layers2-hidden600-tf1-epochs10.pth --decoder trained_model_parameters/decoder-n_layers2-hidden600-tf1-epochs10.pth
