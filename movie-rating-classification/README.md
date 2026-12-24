@@ -10,11 +10,11 @@ Keyword: TextCNN, Text classification, Sentiment analysis
 
 ## Usage
 ### 0. Installation
-Tested with Python 3.10 on macOS (CPU).
+Tested with Python 3.10 on macOS (Apple Silicon, CPU).
 ```
 $ pip install -r requirements.txt
 ```
-`tokenization_ko.py` also needs [MeCab-ko](https://bitbucket.org/eunjeon/mecab-ko-dic/src), which is not a Python package.
+`tokenization_ko.py` also needs MeCab-ko, its dictionary and its Python binding. See the [KoNLPy guide](https://konlpy.org/en/latest/install/).
 
 ### 1. Preprocessing corpus
 Just run preprocessing.sh. It runs tokenization_ko.py, build_vocab.py, fasttext in order.

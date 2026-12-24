@@ -32,8 +32,8 @@ def argparser():
                    help='The maximum total input sequence length after tokenization')
 
     # Train parameters
-    p.add_argument('--cuda', default=True, type=bool,
-                   help='Whether CUDA is currently available')
+    p.add_argument('--cuda', default=torch.cuda.is_available(), type=lambda x: x.lower() == 'true',
+                   help='Whether to use CUDA. Default: use it if available')
     p.add_argument('--epochs', default=30, type=int,
                    help='Total number of training epochs to perform')
     p.add_argument('--batch_size', default=128, type=int,

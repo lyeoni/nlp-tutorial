@@ -1,4 +1,4 @@
-# Tested with Python 3.10 on macOS (CPU) (nltk 3.2.5 does not work on Python 3.11 or later)
+# Tested with Python 3.10 on macOS (Apple Silicon, CPU) (nltk 3.2.5 does not work on Python 3.11 or later)
 # 2.15 is the last TensorFlow release that ships Keras 2
 tensorflow==2.15.1
 numpy==1.26.4

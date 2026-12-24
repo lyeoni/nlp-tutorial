@@ -46,7 +46,7 @@ Model architecture can be defined as follows:
 ## Usage
 
 ### 0. Installation
-Tested with Python 3.10 on macOS (CPU). The `mecab` tokenizer option also needs `konlpy` and MeCab-ko.
+Tested with Python 3.10 on macOS (Apple Silicon, CPU). Use a separate environment from the `keras` directory, which needs older versions. The `mecab` tokenizer option also needs `konlpy` and MeCab-ko (see the [KoNLPy guide](https://konlpy.org/en/latest/install/)).
 ```
 $ pip install -r requirements.txt
 $ python -c "import nltk; nltk.download('punkt_tab')"
