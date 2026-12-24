@@ -87,4 +87,6 @@ class Trainer:
         if not path.parent.exists():
             path.parent.mkdir()
         
-        torch.save(self.model, path)
+        # Save the model without the DataParallel wrapper, so it also loads on a CPU.
+        model = self.model.module if isinstance(self.model, nn.DataParallel) else self.model
+        torch.save(model, path)

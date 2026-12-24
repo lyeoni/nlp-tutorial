@@ -1,3 +1,4 @@
+# assets/attention_visualize.ipynb also needs tensor2tensor (not tested)
 # Tested with Python 3.10 on macOS (Apple Silicon, CPU) (nltk 3.2.5 does not work on Python 3.11 or later)
 torch==2.14.1
 numpy==2.2.6
