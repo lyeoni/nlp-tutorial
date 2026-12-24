@@ -105,8 +105,11 @@ def download_glove():
         archive = 'data/glove.6B.zip'
         if not os.path.exists(archive):
             wget.download('https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip', archive)
+        # Extract to a temporary folder first, so an interrupted run does not leave a partial file.
         with zipfile.ZipFile(archive) as f:
-            f.extract(GLOVE, 'data')
+            f.extract(GLOVE, 'data/glove.tmp')
+        os.replace('data/glove.tmp/{}'.format(GLOVE), 'data/{}'.format(GLOVE))
+        os.rmdir('data/glove.tmp')
         os.remove(archive)
         print('[Glove] Downloaded to : data/{}'.format(GLOVE))
 
