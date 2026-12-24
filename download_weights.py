@@ -10,10 +10,12 @@ import argparse
 import hashlib
 import shutil
 import urllib.request
-from pathlib import Path
+from http.client import HTTPException
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent
 BASE_URL = 'https://github.com/lyeoni/nlp-tutorial/raw/v1.0.0/'
+TIMEOUT = 60 # seconds without any data
 
 def read_manifest():
     lines = (ROOT / 'weights.sha256').read_text().splitlines()
@@ -33,30 +35,48 @@ def download(path, sha256):
             print('exists     ', path)
         else:
             # Do not overwrite weights that the user trained.
-            print('kept (differs from v1.0.0)', path)
+            print('kept (differs from v1.0.0, delete it to download the original)', path)
         return
 
     print('downloading', path)
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name(target.name + '.part')
-    with urllib.request.urlopen(BASE_URL + path) as response, open(part, 'wb') as writer:
-        shutil.copyfileobj(response, writer)
-    if sha256sum(part) != sha256:
-        part.unlink()
-        raise SystemExit('checksum mismatch: ' + path)
-    part.replace(target)
+    try:
+        with urllib.request.urlopen(BASE_URL + path, timeout=TIMEOUT) as response, open(part, 'wb') as writer:
+            shutil.copyfileobj(response, writer)
+        if sha256sum(part) != sha256:
+            raise OSError('checksum mismatch')
+        part.replace(target)
+    finally:
+        part.unlink(missing_ok=True)
+
+def is_under(path, prefix):
+    # Compare whole path parts, so baseline-Reverse does not match baseline-Reverse-Embeddings.
+    prefix = PurePosixPath(prefix).parts
+    return PurePosixPath(path).parts[:len(prefix)] == prefix
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Download trained weights and word vectors.')
-    parser.add_argument('prefix', nargs='?', default='', help='download only the files under this path')
+    parser.add_argument('paths', nargs='*', default=['.'], help='download only these files or directories')
     parser.add_argument('--list', action='store_true', help='print the file paths and exit')
     args = parser.parse_args()
 
-    files = [(path, sha256) for path, sha256 in read_manifest() if path.startswith(args.prefix)]
-    if not files:
-        raise SystemExit('no files under: ' + args.prefix)
-    for path, sha256 in files:
+    manifest = read_manifest()
+    for prefix in args.paths:
+        if not any(is_under(path, prefix) for path, _ in manifest):
+            raise SystemExit('no files under: ' + prefix)
+
+    failed = []
+    for path, sha256 in manifest:
+        if not any(is_under(path, prefix) for prefix in args.paths):
+            continue
         if args.list:
             print(path)
-        else:
+            continue
+        try:
             download(path, sha256)
+        except (OSError, HTTPException) as e: # network error, timeout or checksum mismatch
+            print('failed     ', path, '({})'.format(e))
+            failed.append(path)
+    if failed:
+        raise SystemExit('{} file(s) failed. Run the same command again to retry.'.format(len(failed)))

@@ -115,7 +115,7 @@ $ fastText/fasttext skipgram -input corpus/corpus.train.text.txt -output skipgra
 $ fastText/fasttext cbow -input corpus/corpus.train.text.txt -output cbow
 ```
 
-Build vocabulary with fastText word representations by adding `--pretrained_vectors` flag.
+Build vocabulary with fastText word representations by adding `--pretrained_vectors` flag. The trained `cbow.vec` and `skipgram.vec` can also be downloaded to `data/` with `python download_weights.py news-category-classifcation` from the repository root.
 ```
 $ python build_vocab.py --corpus corpus/corpus.train.txt --vocab skipgram.vocab.train.pkl --pretrained_vectors skipgram.vec --lower
 Namespace(bos_token='<bos>', corpus='corpus/corpus.train.txt', eos_token='<eos>', is_sentence=False, lower=True, max_seq_length=1024, min_freq=3, pad_token='<pad>', pretrained_vectors='skipgram.vec', tokenizer='treebank', unk_token='<unk>', vocab='skipgram.vocab.train.pkl')
