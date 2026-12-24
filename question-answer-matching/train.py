@@ -116,10 +116,6 @@ class QuestionAnswerDataset(Dataset):
 
         return np.array(negative_questions), np.array(negative_answers)
 
-def sort_by_len(sequences, sequence_length):
-    sequence_length, si = sequence_length.sort(0, descending=True)
-    return sequences[si], sequence_length
-
 def train_model(epoch):
     model.train()
     losses, accs = 0, 0
@@ -130,10 +126,6 @@ def train_model(epoch):
         # |qus|, |ans| = (batch_size, maxlen)
         # |qus_len|, |ans_len| = (batch_size)
         # |labels| = (batch_size, 1)
-        
-        # sort by sequence length in descending order
-        qus, qus_len = sort_by_len(qus, qus_len)
-        ans, ans_len = sort_by_len(ans, ans_len)
         
         # get loss
         output = model(qus, ans, qus_len, ans_len)
@@ -164,10 +156,6 @@ def test_model():
             qus, ans, qus_len, ans_len, labels = data
             qus, ans, labels = qus.to(device), ans.to(device), labels.to(device=device, dtype=torch.float32)
 
-            # sort by sequence length in descending order
-            qus, qus_len = sort_by_len(qus, qus_len)
-            ans, ans_len = sort_by_len(ans, ans_len)
-            
             # get loss
             output = model(qus, ans, qus_len, ans_len)
             loss = criterion(output, labels)
