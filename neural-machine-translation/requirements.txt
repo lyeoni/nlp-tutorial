@@ -1,0 +1,6 @@
+# Tested with Python 3.10
+torch==2.14.1
+numpy==2.2.6
+scikit-learn==1.7.2
+matplotlib==3.10.9
+nltk==3.10.4

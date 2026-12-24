@@ -125,9 +125,9 @@ if __name__ == "__main__":
                                   hidden_size = config.hidden_size
                                   ).to(device)
 
-    encoder.load_state_dict(torch.load(config.encoder))
+    encoder.load_state_dict(torch.load(config.encoder, map_location=device, weights_only=False))
     encoder.eval()
-    decoder.load_state_dict(torch.load(config.decoder))
+    decoder.load_state_dict(torch.load(config.decoder, map_location=device, weights_only=False))
     decoder.eval()
 
     evaluateiters(pairs, encoder, decoder)

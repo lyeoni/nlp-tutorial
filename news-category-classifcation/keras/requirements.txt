@@ -1,0 +1,12 @@
+# Tested with Python 3.10 (nltk 3.2.5 does not work on Python 3.11 or later)
+# 2.15 is the last TensorFlow release that ships Keras 2
+tensorflow==2.15.1
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+scikit-plot==0.3.7
+# scikit-plot imports scipy.interp, which newer scipy releases removed
+scipy==1.11.4
+# Newer nltk releases removed the Moses tokenizer
+nltk==3.2.5

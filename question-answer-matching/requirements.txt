@@ -1,0 +1,8 @@
+# Tested with Python 3.10
+torch==2.14.1
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+beautifulsoup4==4.15.0
+lxml==6.2.1
+wget==3.2

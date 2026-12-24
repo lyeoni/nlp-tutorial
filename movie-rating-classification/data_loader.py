@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 from keras.preprocessing.text import Tokenizer, text_to_word_sequence
 from keras.preprocessing.sequence import pad_sequences
-from keras.utils import np_utils
+from keras.utils import to_categorical
 from sklearn.model_selection import train_test_split
 import read_word_pair as read_wp
 
@@ -82,7 +82,7 @@ class DataLoader():
         # print(y.shape, y[:5], sep='\n')
         
         x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)
-        y_train, y_test = np_utils.to_categorical(y_train), np_utils.to_categorical(y_test)
+        y_train, y_test = to_categorical(y_train), to_categorical(y_test)
         self.train, self.test = (x_train, y_train), (x_test, y_test)
         print('x_train: {} / y_train: {}\nx_test: {} / y_test: {}'.format(x_train.shape, y_train.shape, x_test.shape, y_test.shape))
 

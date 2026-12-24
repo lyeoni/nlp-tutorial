@@ -1,0 +1,5 @@
+# Tested with Python 3.10
+torch==2.14.1
+numpy==2.2.6
+pandas==2.3.3
+nltk==3.10.4

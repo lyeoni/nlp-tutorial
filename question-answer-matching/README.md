@@ -77,10 +77,9 @@ CBoW is extremely effective in text classification. For instance, if there are m
 ## Usage
 
 ### 1. Data loading
-Because the data from Stack Exchange has been saved as xml, we first install **beautifulsoup4** and **lxml parser**. You can easily install by running following commands.
+Because the data from Stack Exchange has been saved as xml, we use **beautifulsoup4** and **lxml parser**. Install them with the other dependencies (tested with Python 3.10).
 ```
-$ pip install beautifulsoup4
-$ pip install lxml
+$ pip install -r requirements.txt
 ```
 
 To load the question/answer text from xml file, run the dataLoader python script below.

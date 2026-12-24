@@ -94,8 +94,8 @@ if __name__ == "__main__":
     plt.close()
     
     # evaluation: summarize history for accuracy
-    plt.plot(hist.history['acc'])
-    plt.plot(hist.history['val_acc'])
+    plt.plot(hist.history['accuracy'])
+    plt.plot(hist.history['val_accuracy'])
     plt.title('model accuracy')
     plt.ylabel('accuracy')
     plt.xlabel('epoch')

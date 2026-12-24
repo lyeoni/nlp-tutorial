@@ -223,8 +223,9 @@ You can see detailed code to get look-ahead mask and padding mask [here](https:/
 ### 0. Install PreNLP library
 PreNLP is Preprocessing Library for Natural Language Processing. It provides sentencepiece tokenizer.
 ```shell
-$ pip install prenlp
+$ pip install -r requirements.txt
 ```
+Use Python 3.10. The Moses tokenizer in PreNLP needs `nltk==3.2.5`, which does not work on Python 3.11 or later.
 
 ### 1. Setup input pipeline
 

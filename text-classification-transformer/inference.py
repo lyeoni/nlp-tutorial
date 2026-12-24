@@ -19,7 +19,7 @@ def main(args):
 
     # Load model
     device = 'cuda' if torch.cuda.is_available() and not args.no_cuda else 'cpu'
-    model = torch.load(args.model).to(device)
+    model = torch.load(args.model, map_location=device, weights_only=False)
     model.eval()
 
     # Make input
