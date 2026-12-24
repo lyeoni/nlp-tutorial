@@ -8,6 +8,7 @@ The files are served from the v1.0.0 tag and saved to their original paths.
 """
 import argparse
 import hashlib
+import os
 import shutil
 import urllib.request
 from http.client import HTTPException
@@ -40,7 +41,7 @@ def download(path, sha256):
 
     print('downloading', path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    part = target.with_name(target.name + '.part')
+    part = target.with_name('{}.{}.part'.format(target.name, os.getpid())) # not shared with another run
     try:
         with urllib.request.urlopen(BASE_URL + path, timeout=TIMEOUT) as response, open(part, 'wb') as writer:
             shutil.copyfileobj(response, writer)
@@ -48,7 +49,8 @@ def download(path, sha256):
             raise OSError('checksum mismatch')
         part.replace(target)
     finally:
-        part.unlink(missing_ok=True)
+        if part.exists():
+            part.unlink()
 
 def is_under(path, prefix):
     # Compare whole path parts, so baseline-Reverse does not match baseline-Reverse-Embeddings.
@@ -57,14 +59,14 @@ def is_under(path, prefix):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Download trained weights and word vectors.')
-    parser.add_argument('paths', nargs='*', default=['.'], help='download only these files or directories')
+    parser.add_argument('paths', nargs='*', default=['.'], help='download only these files or directories, relative to the repository root')
     parser.add_argument('--list', action='store_true', help='print the file paths and exit')
     args = parser.parse_args()
 
     manifest = read_manifest()
     for prefix in args.paths:
-        if not any(is_under(path, prefix) for path, _ in manifest):
-            raise SystemExit('no files under: ' + prefix)
+        if not prefix or not any(is_under(path, prefix) for path, _ in manifest):
+            raise SystemExit("no files under: '{}'".format(prefix))
 
     failed = []
     for path, sha256 in manifest:

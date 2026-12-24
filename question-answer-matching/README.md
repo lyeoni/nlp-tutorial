@@ -173,7 +173,7 @@ example usage:
 ```
 $ python evaluate.py --model model.pth
 ```
-The trained model of this page can be downloaded with `python download_weights.py question-answer-matching` from the repository root.
+The trained model of this page can be downloaded with `python download_weights.py question-answer-matching` from the repository root. Then use `--model data/trained_model_parameters/model.pth`.
 You may need to change the argument parameters.
 
 ### Evaluation

@@ -85,9 +85,9 @@ chmod +x download_fasttext.sh
 ```
 
 ### 2. Training
-`nmt` and `baseline-Reverse-Embeddings` need the embedding matrices (`input_emb_matrix.npy`, `output_emb_matrix.npy`). Download them from the repository root before training:
+`nmt` and `baseline-Reverse-Embeddings` need the embedding matrices `input_emb_matrix.npy` and `output_emb_matrix.npy`. Build them with step 1, or download the ones used on this page from the repository root:
 ```
-$ python download_weights.py neural-machine-translation/nmt neural-machine-translation/baseline-Reverse-Embeddings
+$ python download_weights.py neural-machine-translation/nmt/input_emb_matrix.npy neural-machine-translation/nmt/output_emb_matrix.npy
 ```
 
 ```
@@ -139,7 +139,11 @@ optional arguments:
                         Dropout ratio. Default=.1
 ```
 
-The trained models used on this page can be downloaded with `python download_weights.py neural-machine-translation` from the repository root.
+The trained models used on this page can be downloaded from the repository root. For example, this gets the matrices and all models of `nmt`:
+```
+$ python download_weights.py neural-machine-translation/nmt
+$ cd neural-machine-translation/nmt
+```
 
 example usage:
 ```
