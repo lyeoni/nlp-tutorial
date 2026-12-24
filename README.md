@@ -20,7 +20,7 @@ $ cd nlp-tutorial
 $ python download_weights.py --list
 $ python download_weights.py neural-machine-translation/nmt
 ```
-If you cloned this repository before, `git pull` removes the old copies of these files. Run the script to get them back.
+If you cloned this repository before, `git pull` removes the old copies of these files. Run the script to get them back. If `git pull` stops because you changed one of them, back up your file first.
 
 Git ignores these files, so checking out `v1.0.0` can overwrite weights that you trained at the same paths. Back them up first.
 
