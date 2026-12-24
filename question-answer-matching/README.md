@@ -76,6 +76,14 @@ CBoW is extremely effective in text classification. For instance, if there are m
 
 ## Usage
 
+### 0. Download data
+`Posts.xml` is not stored in this repository. Download it from the [Stack Exchange data dump](https://archive.org/details/stackexchange) (156MB archive, [CC BY-SA](https://stackoverflow.com/help/licensing)) with the script below. GloVe vectors are downloaded on the first run of preprocessing.
+```
+$ ./download_data.sh
+```
+
+The current dump is larger than the one used for the results on this page (130,002 records instead of 91,517). `data/trained_model_parameters/model.pth` only fits the vocabulary of the original dump, so train a new model before running the evaluation.
+
 ### 1. Data loading
 Because the data from Stack Exchange has been saved as xml, we first install **beautifulsoup4** and **lxml parser**. You can easily install by running following commands.
 ```

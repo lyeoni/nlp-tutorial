@@ -100,8 +100,14 @@ def compute_tf_idf(input):
 def download_glove():
     if not os.path.exists('data/{}'.format(GLOVE)):
         import wget
-        wget.download('https://storage.googleapis.com/deep-learning-cookbook/'+GLOVE,
-                        'data/'+GLOVE)
+        import zipfile
+        # The official archive (862MB) holds all dimensions. Only the 100d file is kept.
+        archive = 'data/glove.6B.zip'
+        if not os.path.exists(archive):
+            wget.download('https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip', archive)
+        with zipfile.ZipFile(archive) as f:
+            f.extract(GLOVE, 'data')
+        os.remove(archive)
         print('[Glove] Downloaded to : data/{}'.format(GLOVE))
 
 def preprocessing(input, clean_drop=False):
