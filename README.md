@@ -1,87 +1,85 @@
-# NLP Tutorial
+<div align="center">
 
-[![License](https://img.shields.io/github/license/lyeoni/nlp-tutorial?style=flat-square)](LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/lyeoni/nlp-tutorial?style=flat-square)](https://github.com/lyeoni/nlp-tutorial/issues)
-[![GitHub stars](https://img.shields.io/github/stars/lyeoni/nlp-tutorial?style=flat-square&color=important)](https://github.com/lyeoni/nlp-tutorial/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/lyeoni/nlp-tutorial?style=flat-square&color=blueviolet)](https://github.com/lyeoni/nlp-tutorial/network/members)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img width="640" src="assets/banner-light.svg" alt="NLP Tutorial">
+</picture>
 
-Step-by-step NLP (Natural Language Processing) tutorials for simple real-world tasks, built on [PyTorch](https://pytorch.org).
-Each tutorial explains the model, then walks through preprocessing, training and evaluation with short, commented code.
+Learn NLP by building it: classify text, match questions and translate sentences.<br>
+Each tutorial explains one model and walks you from raw data to evaluation, in short, commented code.
 
-<p align="center">
-<img width="600" src="translation-transformer/images/attention_visualize2.png" alt="Attention heads of the translation Transformer">
-<br>
-<em>Translating "Je ferai n'importe quoi pour lui." The decoder looks at "n'importe" when it writes "anything".</em>
-</p>
+[![Python 3.10](https://img.shields.io/badge/Python-3.10-5B9DF5?style=flat&logo=python&logoColor=white&labelColor=16181D)](#getting-started)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.14-FF6F4E?style=flat&logo=pytorch&logoColor=white&labelColor=16181D)](https://pytorch.org)
+[![GitHub stars](https://img.shields.io/github/stars/lyeoni/nlp-tutorial?style=flat&logo=github&logoColor=white&label=Stars&labelColor=16181D&color=FFB52E)](https://github.com/lyeoni/nlp-tutorial/stargazers)
+[![MIT License](https://img.shields.io/badge/License-MIT-3DBB7E?style=flat&labelColor=16181D)](LICENSE)
 
-## Contents
+**[Tutorials](#tutorials)** &emsp; **[Getting started](#getting-started)** &emsp; **[Trained weights](#trained-weights)** &emsp; **[Contributing](#contributing)**
 
-- [Tutorials](#tutorials)
-- [Getting Started](#getting-started)
-- [Trained Weights](#trained-weights)
-- [Contributing](#contributing)
-- [License](#license)
+</div>
 
 ## Tutorials
 
-### Text Classification
+### Text classification
 
 | Tutorial | Model | Dataset | Result |
-|---|---|---|---|
-| [News Category Classification](news-category-classifcation) | CBoW, LSTM, fastText | [HuffPost news](https://www.kaggle.com/rmisra/news-category-dataset) | 64.56% validation accuracy |
-| [IMDb Movie Review Classification](text-classification-transformer) | [Transformer](https://arxiv.org/abs/1706.03762) encoder | IMDb movie reviews | 85.5% validation accuracy |
-| [Question-Answer Matching](question-answer-matching) | TF-IDF, CBoW, LSTM | Stack Exchange (travel) | [Similar questions](question-answer-matching#intrinsic-evaluation) |
-| [Movie Review Classification (Korean)](movie-rating-classification) | [TextCNN](https://arxiv.org/abs/1408.5882) (Keras) | Korean movie reviews | [Notebook](movie-rating-classification/ipython_notebook/train.ipynb) |
+|:--|:--|:--|:--|
+| **[News categories](news-category-classifcation)** | CBoW, LSTM, fastText | [HuffPost news](https://www.kaggle.com/rmisra/news-category-dataset) | 64.56% accuracy |
+| **[Movie review sentiment](text-classification-transformer)** | [Transformer](https://arxiv.org/abs/1706.03762) encoder | IMDb reviews | 85.5% accuracy |
+| **[Korean movie review sentiment](movie-rating-classification)** | [TextCNN](https://arxiv.org/abs/1408.5882) in Keras | Korean reviews | [See the notebook](movie-rating-classification/ipython_notebook/train.ipynb) |
+| **[Question-answer matching](question-answer-matching)** | TF-IDF, CBoW, LSTM | Stack Exchange travel | [See similar questions](question-answer-matching#intrinsic-evaluation) |
 
-### Machine Translation
+### Machine translation
 
 | Tutorial | Model | Dataset | Result |
-|---|---|---|---|
-| [French to English - seq2seq](neural-machine-translation) | LSTM with [attention](https://arxiv.org/abs/1508.04025), fastText | French-English sentence pairs | 55.31 BLEU |
-| [French to English - Transformer](translation-transformer) | [Transformer](https://arxiv.org/abs/1706.03762), SentencePiece | French-English sentence pairs | [Attention maps](translation-transformer#visualizing-multi-head-attention) |
+|:--|:--|:--|:--|
+| **[French to English with seq2seq](neural-machine-translation)** | LSTM with [attention](https://arxiv.org/abs/1508.04025), fastText | 135,842 sentence pairs | 55.31 BLEU |
+| **[French to English with a Transformer](translation-transformer)** | [Transformer](https://arxiv.org/abs/1706.03762), SentencePiece | 135,842 sentence pairs | [See attention maps](translation-transformer#visualizing-multi-head-attention) |
 
-The results come from the original training runs. The tutorial pages show the settings.
+Accuracy is measured on the validation set and BLEU on the test set, both from the original training runs.
 
-### Language Modeling
+For language modeling, see [pretraining-for-language-understanding](https://github.com/lyeoni/pretraining-for-language-understanding), which trains unidirectional and bidirectional models on Wikipedia.
 
-[Pretraining for Language Understanding](https://github.com/lyeoni/pretraining-for-language-understanding) is a separate repository. It trains unidirectional and bidirectional language models on Wikipedia.
+## Getting started
 
-## Getting Started
+Translate French to English with a trained model. The sentences are already in the repository, and the model is a 210MB download.
 
-The tutorials were tested with Python 3.10. Each one has its own `requirements.txt`, so use a separate virtual environment for each tutorial.
-
-This example translates French to English with a trained model. The dataset is already in the repository, and the download is about 210MB.
+**1. Install.** Use Python 3.10. Each tutorial has its own `requirements.txt`, so give each one its own virtual environment.
 
 ```bash
 git clone --depth 1 https://github.com/lyeoni/nlp-tutorial.git
 cd nlp-tutorial
-
-python3.10 -m venv .venv
-source .venv/bin/activate
+python3.10 -m venv .venv && source .venv/bin/activate
 pip install -r neural-machine-translation/requirements.txt
+```
 
-W=neural-machine-translation/nmt
-python scripts/download_weights.py $W/input_emb_matrix.npy $W/output_emb_matrix.npy \
-    $W/trained_model_parameters/encoder-n_layers2-hidden600-tf1-epochs10.pth \
-    $W/trained_model_parameters/decoder-n_layers2-hidden600-tf1-epochs10.pth
+**2. Download the trained model.**
 
-cd $W
+```bash
+NMT=neural-machine-translation/nmt
+python scripts/download_weights.py $NMT/{input,output}_emb_matrix.npy \
+    $NMT/trained_model_parameters/{encoder,decoder}-n_layers2-hidden600-tf1-epochs10.pth
+```
+
+**3. Translate.**
+
+```bash
+cd $NMT
 python evaluate.py \
     --encoder trained_model_parameters/encoder-n_layers2-hidden600-tf1-epochs10.pth \
     --decoder trained_model_parameters/decoder-n_layers2-hidden600-tf1-epochs10.pth
 ```
 
-```
-Source:	j ai hate d avoir de tes nouvelles .
-Answer:	i am looking forward to hearing from you soon .
+```text
+Source:    j ai hate d avoir de tes nouvelles .
+Answer:    i am looking forward to hearing from you soon .
 Translate: i look forward to hearing from you .
 ```
 
-The script translates all 19,522 test sentences and prints the BLEU score at the end. This takes about 12 minutes on an Apple Silicon CPU. Press Ctrl+C to stop earlier.
+It translates all 19,522 test sentences, then prints the BLEU score. This takes about 12 minutes on an Apple Silicon CPU, and Ctrl+C stops it earlier.
 
-To train a model yourself, follow the README of the tutorial.
+To train your own model, follow the README in each tutorial.
 
-## Trained Weights
+## Trained weights
 
 Trained weights and word vectors are not stored on `master`. The script downloads them from the [v1.0.0](https://github.com/lyeoni/nlp-tutorial/releases/tag/v1.0.0) tag, checks them, and saves them where the tutorials expect them.
 
