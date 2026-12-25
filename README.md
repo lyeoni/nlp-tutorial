@@ -1,6 +1,9 @@
 <div align="center">
 
-<img width="640" src="assets/banner.svg" alt="NLP Tutorial">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img width="640" src="assets/banner-light.svg" alt="NLP Tutorial">
+</picture>
 
 Learn NLP by building it: classify text, match questions and translate sentences.<br>
 Each tutorial explains one model and walks you from raw data to evaluation, in short, commented code.
