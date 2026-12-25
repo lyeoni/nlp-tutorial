@@ -3,7 +3,7 @@ from collections import Counter, OrderedDict
 
 from prenlp.tokenizer import SentencePiece, NLTKMosesTokenizer
 
-TOKENIZER = {'nltk_moses': NLTKMosesTokenizer()}
+TOKENIZER = {'nltk_moses': NLTKMosesTokenizer}
 
 class Vocab:
     """Defines a vocabulary object that will be used to numericalize text.
@@ -66,7 +66,7 @@ def build(args):
                                         bos_token = args.bos_token,
                                         eos_token = args.eos_token)
     else:
-        tokenizer = TOKENIZER[args.tokenizer]
+        tokenizer = TOKENIZER[args.tokenizer]()
         vocab = Vocab(vocab_size = args.vocab_size,
                       pad_token = args.pad_token, 
                       unk_token = args.unk_token,

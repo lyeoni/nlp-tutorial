@@ -45,6 +45,13 @@ Model architecture can be defined as follows:
 
 ## Usage
 
+### 0. Installation
+Tested with Python 3.10 on macOS (Apple Silicon, CPU). Use a separate environment from the `keras` directory, which needs older versions. The `mecab` tokenizer option also needs `konlpy` and MeCab-ko (see the [KoNLPy guide](https://konlpy.org/en/latest/install/)).
+```
+$ pip install -r requirements.txt
+$ python -c "import nltk; nltk.download('punkt_tab')"
+```
+
 ### 1. Build Corpus
 #### Download news category dataset from Kaggle
 News Category Dataset contains around 200k news headlines/short descriptions from the year 2012 to 2018 obatined from HuffPost. Download this dataset from [Kaggle](https://www.kaggle.com/rmisra/news-category-dataset), unzip into the `corpus` directory.

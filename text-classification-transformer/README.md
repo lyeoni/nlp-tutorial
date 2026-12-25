@@ -147,8 +147,10 @@ class EncoderLayer(nn.Module):
 ### 0. Install PreNLP library
 PreNLP is Preprocessing Library for Natural Language Processing. Using this, we will load and preprocess our IMDb dataset.
 ```shell
-$ pip install prenlp
+$ pip install -r requirements.txt
+$ python -m nltk.downloader perluniprops nonbreaking_prefixes   # only for --tokenizer nltk_moses
 ```
+Use Python 3.10. The Moses tokenizer in PreNLP needs `nltk==3.2.5`, which does not work on Python 3.11 or later.
 
 ### 1. Setup input pipeline
 

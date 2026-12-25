@@ -2,6 +2,13 @@
 A simple Keras implementation of TextCNN for Text Classification. 
 
 ## Usage
+### 0. Installation
+Tested with Python 3.10 on macOS (Apple Silicon, CPU).
+```
+$ pip install -r requirements.txt
+$ python -c "import nltk; nltk.download('perluniprops'); nltk.download('nonbreaking_prefixes')"
+```
+
 ### 1. Preprocessing corpus
 Just run preprocessing.sh. It runs tokenization_ko.py, fasttext in order.
 ```

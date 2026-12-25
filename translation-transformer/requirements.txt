@@ -1,0 +1,14 @@
+# assets/attention_visualize.ipynb also needs tensor2tensor (not tested)
+# Tested with Python 3.10 on macOS (Apple Silicon, CPU) (nltk 3.2.5 does not work on Python 3.11 or later)
+torch==2.14.1
+numpy==2.2.6
+prenlp==0.0.13
+# Newer nltk releases removed the Moses tokenizer that prenlp uses
+nltk==3.2.5
+# Newer sentencepiece releases reject the training arguments that prenlp builds
+sentencepiece==0.2.1
+# Imported by prenlp but missing from its own requirements
+requests==2.34.2
+tqdm==4.70.2
+# prenlp needs pkg_resources, which newer setuptools versions removed
+setuptools==80.10.2

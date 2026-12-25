@@ -148,9 +148,9 @@ if __name__ == "__main__":
                                   dropout_p =config.dropout_p
                                   ).to(device)
 
-    encoder.load_state_dict(torch.load(config.encoder))
+    encoder.load_state_dict(torch.load(config.encoder, map_location=device))
     encoder.eval()
-    decoder.load_state_dict(torch.load(config.decoder))
+    decoder.load_state_dict(torch.load(config.decoder, map_location=device))
     decoder.eval()
 
     evaluateiters(pairs, encoder, decoder)

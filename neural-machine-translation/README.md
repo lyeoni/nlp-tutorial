@@ -67,6 +67,12 @@ Below image is in [Jay Alammar's blog post](http://jalammar.github.io/visualizin
 
 ## Usage
 
+### 0. Installation
+Tested with Python 3.10 on macOS (Apple Silicon, CPU).
+```
+$ pip install -r requirements.txt
+```
+
 ### 1. Preprocessing
 
 The data for this translation task is a set of many thousands of French to English translation pairs. You can see `eng-fra.txt` in the data directory.

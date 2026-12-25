@@ -1,0 +1,12 @@
+# Tested with Python 3.10 on macOS (Apple Silicon, CPU)
+# 2.15 is the last TensorFlow release that ships Keras 2
+tensorflow==2.15.1
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+scikit-plot==0.3.7
+# scikit-plot imports scipy.interp, which newer scipy releases removed
+scipy==1.11.4
+nltk==3.10.4
+konlpy==0.6.0

@@ -1,0 +1,7 @@
+# Tested with Python 3.10 on macOS (Apple Silicon, CPU)
+# PyTorch 2.16 does not read the trained weights of this repository with the default settings
+torch==2.14.1
+numpy==2.2.6
+scikit-learn==1.7.2
+matplotlib==3.10.9
+nltk==3.10.4
