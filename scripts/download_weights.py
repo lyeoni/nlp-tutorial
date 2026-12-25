@@ -2,9 +2,9 @@
 
 The files are served from the v1.0.0 tag and saved to their original paths.
 
-    $ python download_weights.py --list
-    $ python download_weights.py neural-machine-translation/nmt
-    $ python download_weights.py                # everything (1.3GB)
+    $ python scripts/download_weights.py --list
+    $ python scripts/download_weights.py neural-machine-translation/nmt
+    $ python scripts/download_weights.py                # everything (1.3GB)
 """
 import argparse
 import hashlib
@@ -14,12 +14,13 @@ import urllib.request
 from http.client import HTTPException
 from pathlib import Path, PurePosixPath
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = Path(__file__).resolve().with_name('weights.sha256')
 BASE_URL = 'https://github.com/lyeoni/nlp-tutorial/raw/v1.0.0/'
 TIMEOUT = 60 # seconds without any data
 
 def read_manifest():
-    lines = (ROOT / 'weights.sha256').read_text().splitlines()
+    lines = MANIFEST.read_text().splitlines()
     return [(path, sha256) for sha256, path in (line.split(maxsplit=1) for line in lines)]
 
 def sha256sum(path):
