@@ -1,4 +1,4 @@
-FASTTEXT_DIR_PATH=$PWD/fasttext1
+FASTTEXT_DIR_PATH=$PWD/fasttext
 
 mkdir $FASTTEXT_DIR_PATH
 
