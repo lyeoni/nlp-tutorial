@@ -8,10 +8,10 @@
 Learn NLP by building it: classify text, match questions and translate sentences.<br>
 Each tutorial explains one model and walks you from raw data to evaluation, in short, commented code.
 
-[![Python 3.10](https://img.shields.io/badge/Python-3.10-5B9DF5?style=flat&logo=python&logoColor=white&labelColor=16181D)](#getting-started)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.14-FF6F4E?style=flat&logo=pytorch&logoColor=white&labelColor=16181D)](https://pytorch.org)
-[![GitHub stars](https://img.shields.io/github/stars/lyeoni/nlp-tutorial?style=flat&logo=github&logoColor=white&label=Stars&labelColor=16181D&color=FFB52E)](https://github.com/lyeoni/nlp-tutorial/stargazers)
-[![MIT License](https://img.shields.io/badge/License-MIT-3DBB7E?style=flat&labelColor=16181D)](LICENSE)
+<a href="#getting-started"><img height="26" src="https://img.shields.io/badge/Python_3.10-2B303B?style=flat-square&logo=python&logoColor=5B9DF5" alt="Python 3.10"></a>
+<a href="https://pytorch.org"><img height="26" src="https://img.shields.io/badge/PyTorch_2.14-2B303B?style=flat-square&logo=pytorch&logoColor=FF6F4E" alt="PyTorch 2.14"></a>
+<a href="LICENSE"><img height="26" src="https://img.shields.io/badge/MIT_License-2B303B?style=flat-square&logo=opensourceinitiative&logoColor=3DBB7E" alt="MIT License"></a>
+<a href="https://github.com/lyeoni/nlp-tutorial/stargazers"><img height="26" src="https://img.shields.io/github/stars/lyeoni/nlp-tutorial?label=Stars&logo=github&logoColor=FFB52E&style=flat-square&labelColor=2B303B&color=2B303B" alt="GitHub stars"></a>
 
 **[Tutorials](#tutorials)** &emsp; **[Getting started](#getting-started)** &emsp; **[Trained weights](#trained-weights)** &emsp; **[Contributing](#contributing)**
 
