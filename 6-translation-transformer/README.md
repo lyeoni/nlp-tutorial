@@ -106,7 +106,7 @@ output = self.linear(attn)
 You can see full multi-head attention code [here](https://github.com/lyeoni/nlp-tutorial/blob/56aa42908e3a7872a57b653a3db13a6e25366fc4/translation-transformer/model.py#L26).
 
 ### Pointwise feed forward networks
-<p align="center"><img width= 300 src="https://pozalabs.github.io/assets/images/ffn.png"></p>
+<p align="center"><img width="480" src="../assets/feed-forward.svg" alt="linear1 widens each vector from d_model to d_ff, relu is applied, and linear2 brings it back to d_model"></p>
 Pointwise feed forward network consists of two fully-connected layers with a ReLU activation in between.
 
 ```python
