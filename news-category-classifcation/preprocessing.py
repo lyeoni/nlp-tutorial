@@ -18,7 +18,7 @@ def cleaning(text):
     text = re.sub(r'[\w._-]+[@]\w+[.]\w+', '<email>', text) # email -> <email> token
     text = re.sub(r'\d+[-.]\d{3,4}[-.]\d{3,4}', '<pnum>', text) # phone number -> <pnum> token
     text = re.sub(r'[!]{2,}', '!', text) # multiple !s -> !
-    text = re.sub(r'[!]{2,}', '?', text) # multiple ?s -> ?
+    text = re.sub(r'[?]{2,}', '?', text) # multiple ?s -> ?
     text = re.sub(r'[-=+,#:^$@*\"※~&%ㆍ』┘\\‘|\(\)\[\]\`\'…》]','', text) # Clean special symbols
 
     return text
