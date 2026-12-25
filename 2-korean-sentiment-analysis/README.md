@@ -1,4 +1,4 @@
-# Movie Rating Classification
+# Korean Sentiment Analysis
 This repository provides a simple Keras implementation of TextCNN for Text Classification. Here we use the movie review corpus written in Korean. The model trained on this dataset identify the sentiment based on review text. 
 Keyword: TextCNN, Text classification, Sentiment analysis
 

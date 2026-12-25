@@ -27,10 +27,10 @@ The tutorials go from simpler to more complex models, but each one works on its 
 <p><b>64.56%</b> validation accuracy</p>
 </td>
 <td width="50%" valign="top">
-<a href="2-movie-rating-classification"><img width="100%" src="assets/korean.svg" alt="Example: a Korean review is labeled as positive"></a>
-<h3><a href="2-movie-rating-classification">2. Korean movie review sentiment</a></h3>
+<a href="2-korean-sentiment-analysis"><img width="100%" src="assets/korean.svg" alt="Example: a Korean review is labeled as positive"></a>
+<h3><a href="2-korean-sentiment-analysis">2. Korean sentiment analysis</a></h3>
 <p>Tell positive Korean movie reviews from negative ones with <a href="https://arxiv.org/abs/1408.5882">TextCNN</a>. This one uses Keras.</p>
-<p><a href="2-movie-rating-classification/ipython_notebook/train.ipynb">Training notebook</a></p>
+<p><a href="2-korean-sentiment-analysis/ipython_notebook/train.ipynb">Training notebook</a></p>
 </td>
 </tr>
 <tr>
@@ -49,8 +49,8 @@ The tutorials go from simpler to more complex models, but each one works on its 
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="5-text-classification-transformer"><img width="100%" src="assets/imdb.svg" alt="Example: a review is labeled as negative"></a>
-<h3><a href="5-text-classification-transformer">5. Movie review sentiment</a></h3>
+<a href="5-sentiment-analysis-transformer"><img width="100%" src="assets/imdb.svg" alt="Example: a review is labeled as negative"></a>
+<h3><a href="5-sentiment-analysis-transformer">5. Sentiment analysis with Transformer</a></h3>
 <p>Tell positive IMDb reviews from negative ones with a <a href="https://arxiv.org/abs/1706.03762">Transformer</a> encoder.</p>
 <p><b>85.5%</b> validation accuracy</p>
 </td>

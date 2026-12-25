@@ -1,4 +1,4 @@
-# Text Classification with Transformer
+# Sentiment Analysis with Transformer
 This text classification tutorial trains a Transformer model on the IMDb movie review dataset for sentiment analysis.
 
 ## Model Overview: Transformer
