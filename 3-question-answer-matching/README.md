@@ -70,7 +70,7 @@ To represent a sentence, here we used CBoW. CBoW can be defined as follows:
 - Generalizable to bag-of-n-grams.
   - N-gram: a phrase of N tokens.
 
-<p align="center"><img width= 700 src="https://github.com/lyeoni/nlp-tutorial/blob/master/question-answer-matching/data/images/cbow.png"></p>
+<p align="center"><img width= 700 src="data/images/cbow.png"></p>
 
 CBoW is extremely effective in text classification. For instance, if there are many positive words, the review is likely positive.
 
@@ -100,7 +100,7 @@ $ python dataLoader.py
 The original dataset contained 91,517 records, and each record contains 5 attributes: **title(question)**, **body(answer)**, tags , post type id, view count. Here we will mainly use title, body. Below table shows that the first 5 lines of our dataset.
 
 <p align="left">
-<img src="https://github.com/lyeoni/nlp-tutorial/blob/master/question-answer-matching/data/images/result-dataloader.png" />
+<img src="data/images/result-dataloader.png" />
 </p>
 
 ### 2. Preprocessing
@@ -120,7 +120,7 @@ $ python preprocessing.py
 Below table shows that the first 5 lines of preprocessing results. We can see that all the html tags have disappeared.
 
 <p align="left">
-<img src="https://github.com/lyeoni/nlp-tutorial/blob/master/question-answer-matching/data/images/result-preprocessing.png" />
+<img src="data/images/result-preprocessing.png" />
 </p>
 
 ### 3. Training
@@ -180,7 +180,7 @@ example usage:
 ```
 $ python evaluate.py --model model.pth
 ```
-The trained model of this page can be downloaded with `python scripts/download_weights.py question-answer-matching` from the repository root. Then use `--model data/trained_model_parameters/model.pth`.
+The trained model of this page can be downloaded with `python scripts/download_weights.py 3-question-answer-matching` from the repository root. Then use `--model data/trained_model_parameters/model.pth`.
 You may need to change the argument parameters.
 
 ### Evaluation

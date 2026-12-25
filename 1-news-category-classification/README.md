@@ -16,7 +16,7 @@ The dataset contains 200k records. Each json record contains following attribute
 - date: Date the article was published
 
 <p align="center">
-<img width="600" src="https://github.com/lyeoni/nlp-tutorial/blob/master/news-category-classifcation/data/images/sample.png">
+<img width="600" src="data/images/sample.png">
 </p>
 
 ## Model Overview
@@ -31,7 +31,7 @@ CBoW can be defined as follows:
 - Generalizable to bag-of-n-grams.
   - N-gram: a phrase of N tokens.
 
-<p align="center"><img width= 700 src="https://github.com/lyeoni/nlp-tutorial/blob/master/news-category-classifcation/data/images/cbow.png"></p>
+<p align="center"><img width= 700 src="data/images/cbow.png"></p>
 
 ### LSTM (Long-Short Term Memory Networks)
 A Recurrent Neural Network, or RNN, is a network that operates on a sequence and uses its own output as input for subsequent steps. For example, its output could be used as part of the next input, so that information can propogate along as the network passes over the sequence.
@@ -41,7 +41,7 @@ In the case of an LSTM, for each element in the sequence, there is a correspondi
 Here we use bidirectional LSTM for the task of text classification.
 Model architecture can be defined as follows:
 
-<p align="center"><img width= 600 src="https://github.com/lyeoni/nlp-tutorial/blob/master/news-category-classifcation/data/images/lstm.png"></p>
+<p align="center"><img width= 600 src="data/images/lstm.png"></p>
 
 ## Usage
 
@@ -122,7 +122,7 @@ $ fastText/fasttext skipgram -input corpus/corpus.train.text.txt -output skipgra
 $ fastText/fasttext cbow -input corpus/corpus.train.text.txt -output cbow
 ```
 
-Build vocabulary with fastText word representations by adding `--pretrained_vectors` flag. The trained `cbow.vec` and `skipgram.vec` can also be downloaded to `data/` with `python scripts/download_weights.py news-category-classifcation` from the repository root. Then use `--pretrained_vectors data/skipgram.vec`.
+Build vocabulary with fastText word representations by adding `--pretrained_vectors` flag. The trained `cbow.vec` and `skipgram.vec` can also be downloaded to `data/` with `python scripts/download_weights.py 1-news-category-classification` from the repository root. Then use `--pretrained_vectors data/skipgram.vec`.
 ```
 $ python build_vocab.py --corpus corpus/corpus.train.txt --vocab skipgram.vocab.train.pkl --pretrained_vectors skipgram.vec --lower
 Namespace(bos_token='<bos>', corpus='corpus/corpus.train.txt', eos_token='<eos>', is_sentence=False, lower=True, max_seq_length=1024, min_freq=3, pad_token='<pad>', pretrained_vectors='skipgram.vec', tokenizer='treebank', unk_token='<unk>', vocab='skipgram.vocab.train.pkl')

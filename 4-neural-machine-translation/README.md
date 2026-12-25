@@ -7,7 +7,7 @@ As you already know, a Recurrent Neural Network, or RNN, is a network that opera
 A seq2seq network(model), or Encoder-Decoder network, is a model consisting of two RNNs called the encoder and decoder. The encoder reads an input sequence and outputs a single vector, and the decoder reads that vector to produce an output sequence.
 
 <p align="left">
-<img width="700" src="https://github.com/lyeoni/nlp-tutorial/blob/master/neural-machine-translation/data/images/readme/seq2seq.png">
+<img width="700" src="data/images/readme/seq2seq.png">
 </p>
 
 Unlike sequence prediction with a single RNN, where every input corresponds to an output, the seq2seq model frees us from sequence length and order, which makes it ideal for translation between two languages.
@@ -50,7 +50,7 @@ So we train using a method called Teacher Forcing, which is the concept of using
 <img src="https://latex.codecogs.com/gif.latex?\dpi{100}&space;\fn_cm&space;\hat{y}&space;=&space;argmax_{y}P(y|X,&space;y_{<t};\theta)\;&space;where\;&space;X&space;=&space;{x_{1},...,x_{n}}\;&space;and\;&space;Y=&space;{y_{0},...,y_{n}}" title="\hat{y} = argmax_{y}P(y|X, y_{<t};\theta)\; where\; X = {x_{1},...,x_{n}}\; and\; Y= {y_{0},...,y_{n}}" />
 </p>
 <p align="center">
-<img width="600" src="https://github.com/lyeoni/nlp-tutorial/blob/master/neural-machine-translation/data/images/readme/teacher-forcing.png" />
+<img width="600" src="data/images/readme/teacher-forcing.png" />
 </p>
 
 ### Attention
@@ -93,9 +93,9 @@ chmod +x download_fasttext.sh
 ### 2. Training
 `nmt` and `baseline-Reverse-Embeddings` need the embedding matrices `input_emb_matrix.npy` and `output_emb_matrix.npy`. Download the ones used on this page from the repository root (the files of both directories are the same):
 ```
-$ python scripts/download_weights.py neural-machine-translation/nmt/input_emb_matrix.npy neural-machine-translation/nmt/output_emb_matrix.npy
-$ cp neural-machine-translation/nmt/*.npy neural-machine-translation/baseline-Reverse-Embeddings/
-$ cd neural-machine-translation/nmt
+$ python scripts/download_weights.py 4-neural-machine-translation/nmt/input_emb_matrix.npy 4-neural-machine-translation/nmt/output_emb_matrix.npy
+$ cp 4-neural-machine-translation/nmt/*.npy 4-neural-machine-translation/baseline-Reverse-Embeddings/
+$ cd 4-neural-machine-translation/nmt
 ```
 
 ```
@@ -149,8 +149,8 @@ optional arguments:
 
 The trained models used on this page can be downloaded from the repository root. For example, this gets the matrices and all models of `nmt`:
 ```
-$ python scripts/download_weights.py neural-machine-translation/nmt
-$ cd neural-machine-translation/nmt
+$ python scripts/download_weights.py 4-neural-machine-translation/nmt
+$ cd 4-neural-machine-translation/nmt
 ```
 
 example usage:

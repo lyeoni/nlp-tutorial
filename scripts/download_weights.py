@@ -1,9 +1,9 @@
 """Download the trained weights and word vectors listed in weights.sha256.
 
-The files are served from the v1.0.0 tag and saved to their original paths.
+The files are served from the v1.0.0 tag and saved where each tutorial expects them.
 
     $ python scripts/download_weights.py --list
-    $ python scripts/download_weights.py neural-machine-translation/nmt
+    $ python scripts/download_weights.py 4-neural-machine-translation/nmt
     $ python scripts/download_weights.py                # everything (1.3GB)
 """
 import argparse
@@ -17,11 +17,21 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).resolve().with_name('weights.sha256')
 BASE_URL = 'https://github.com/lyeoni/nlp-tutorial/raw/v1.0.0/'
+# Directory names in the v1.0.0 tag, before the tutorials were numbered.
+TAG_DIRS = {
+    '1-news-category-classification': 'news-category-classifcation',
+    '3-question-answer-matching': 'question-answer-matching',
+    '4-neural-machine-translation': 'neural-machine-translation',
+}
 TIMEOUT = 60 # seconds without any data
 
 def read_manifest():
     lines = MANIFEST.read_text().splitlines()
     return [(path, sha256) for sha256, path in (line.split(maxsplit=1) for line in lines)]
+
+def tag_path(path):
+    directory, rest = path.split('/', 1)
+    return TAG_DIRS[directory] + '/' + rest
 
 def sha256sum(path):
     digest = hashlib.sha256()
@@ -44,7 +54,7 @@ def download(path, sha256):
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name('{}.{}.part'.format(target.name, os.getpid())) # not shared with another run
     try:
-        with urllib.request.urlopen(BASE_URL + path, timeout=TIMEOUT) as response, open(part, 'wb') as writer:
+        with urllib.request.urlopen(BASE_URL + tag_path(path), timeout=TIMEOUT) as response, open(part, 'wb') as writer:
             shutil.copyfileobj(response, writer)
         if sha256sum(part) != sha256:
             raise OSError('checksum mismatch')

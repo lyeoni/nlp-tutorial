@@ -5,7 +5,7 @@ Keyword: TextCNN, Text classification, Sentiment analysis
 ## Data
 32,775 corpus(review)-score pairs.
 <p align="left">
-<img width="700" src="https://github.com/lyeoni/nlp-tutorial/blob/master/movie-rating-classification/images/corpus_sample.png">
+<img width="700" src="images/corpus_sample.png">
 </p>
 
 ## Usage
@@ -53,7 +53,7 @@ structure:
 You may also need to change the argument parameters in code.
 
 ### 3. Training
-To visualize overall training process, I also provide ipython notebook version in [here](https://github.com/lyeoni/nlp-tutorial/blob/master/movie-rating-classification/ipython_notebook/train.ipynb).
+To visualize overall training process, I also provide ipython notebook version in [here](ipython_notebook/train.ipynb).
 ```
 $ python train.py -h
 usage: train.py [-h] [-corpus_tk CORPUS_TK]
