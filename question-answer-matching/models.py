@@ -54,9 +54,11 @@ class Model(nn.Module):
         embed_ans = embed_ans * tfidf_ans
         # |embed_qus|, |embed_ans| = (batch_size, maxlen, embedding_size)
 
-        # Pack to feed the variable-length sequences to LSTM
-        pack_qus = pack_padded_sequence(embed_qus, qus_len.tolist(), batch_first=True)
-        pack_ans = pack_padded_sequence(embed_ans, ans_len.tolist(), batch_first=True)
+        # Pack to feed the variable-length sequences to LSTM.
+        # enforce_sorted=False lets PyTorch sort internally and restore the batch order,
+        # so the i-th question, answer and label stay together.
+        pack_qus = pack_padded_sequence(embed_qus, qus_len.tolist(), batch_first=True, enforce_sorted=False)
+        pack_ans = pack_padded_sequence(embed_ans, ans_len.tolist(), batch_first=True, enforce_sorted=False)
         # |pack_qus|, |pack_ans| = PackedSequence object holding the data and list of batch_sizes of a packed sequence
 
         # Feed to LSTM

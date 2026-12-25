@@ -74,10 +74,6 @@ def evaluateiters(data, model, tokenizer, n_topk=3, iteration=5, evaluation_bs=6
                 qus, ans, qus_len, ans_len, labels = data
                 qus, ans, labels = qus.to(device), ans.to(device), labels.to(device=device, dtype=torch.float32)
 
-                # sort by sequence length in descending order
-                qus, qus_len = trainer.sort_by_len(qus, qus_len)
-                ans, ans_len = trainer.sort_by_len(ans, ans_len)
-                
                 output_qus = model(qus, ans, qus_len, ans_len)
                 # |output_qus| = (batch_size, num_directions*hidden_size)
                 
