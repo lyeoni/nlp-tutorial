@@ -8,10 +8,10 @@
 Learn NLP by building it: classify text, match questions and translate sentences.<br>
 Each tutorial explains one model and walks you from raw data to evaluation, in short, commented code.
 
-<a href="#getting-started"><img height="26" src="https://img.shields.io/badge/Python_3.10-2B303B?style=flat-square&logo=python&logoColor=5B9DF5" alt="Python 3.10"></a>
-<a href="https://pytorch.org"><img height="26" src="https://img.shields.io/badge/PyTorch_2.14-2B303B?style=flat-square&logo=pytorch&logoColor=FF6F4E" alt="PyTorch 2.14"></a>
-<a href="LICENSE"><img height="26" src="https://img.shields.io/badge/MIT_License-2B303B?style=flat-square&logo=opensourceinitiative&logoColor=3DBB7E" alt="MIT License"></a>
-<a href="https://github.com/lyeoni/nlp-tutorial/stargazers"><img height="26" src="https://img.shields.io/github/stars/lyeoni/nlp-tutorial?label=Stars&logo=github&logoColor=FFB52E&style=flat-square&labelColor=2B303B&color=2B303B" alt="GitHub stars"></a>
+<a href="#getting-started"><img width="122" src="https://img.shields.io/badge/Python_3.10-2B303B?style=flat-square&logo=python&logoColor=5B9DF5" alt="Python 3.10"></a>
+<a href="https://pytorch.org"><img width="130" src="https://img.shields.io/badge/PyTorch_2.14-2B303B?style=flat-square&logo=pytorch&logoColor=FF6F4E" alt="PyTorch 2.14"></a>
+<a href="LICENSE"><img width="120" src="https://img.shields.io/badge/MIT_License-2B303B?style=flat-square&logo=opensourceinitiative&logoColor=3DBB7E" alt="MIT License"></a>
+<a href="https://github.com/lyeoni/nlp-tutorial/stargazers"><img width="117" src="https://img.shields.io/github/stars/lyeoni/nlp-tutorial?label=Stars&logo=github&logoColor=FFB52E&style=flat-square&labelColor=2B303B&color=2B303B" alt="GitHub stars"></a>
 
 **[Tutorials](#tutorials)** &emsp; **[Getting started](#getting-started)** &emsp; **[Trained weights](#trained-weights)** &emsp; **[Contributing](#contributing)**
 
@@ -32,8 +32,8 @@ Each tutorial explains one model and walks you from raw data to evaluation, in s
 
 | Tutorial | Model | Dataset | Result |
 |:--|:--|:--|:--|
-| **[French to English with seq2seq](neural-machine-translation)** | LSTM with [attention](https://arxiv.org/abs/1508.04025), fastText | 135,842 sentence pairs | 55.31 BLEU |
-| **[French to English with a Transformer](translation-transformer)** | [Transformer](https://arxiv.org/abs/1706.03762), SentencePiece | 135,842 sentence pairs | [See attention maps](translation-transformer#visualizing-multi-head-attention) |
+| **[French to English with seq2seq](neural-machine-translation)** | LSTM with [attention](https://arxiv.org/abs/1508.04025), fastText | 136K sentence pairs | 55.31 BLEU |
+| **[French to English with Transformer](translation-transformer)** | [Transformer](https://arxiv.org/abs/1706.03762), SentencePiece | 136K sentence pairs | [See attention maps](translation-transformer#visualizing-multi-head-attention) |
 
 Accuracy is measured on the validation set and BLEU on the test set, both from the original training runs.
 
