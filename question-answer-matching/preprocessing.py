@@ -1,13 +1,17 @@
 import os
 import re
 import argparse
+import tempfile
 import unicodedata
+import urllib.request
+import zipfile
 import numpy as np
 import pandas as pd
 import dataLoader as loader
 import embedding as embed
 
 GLOVE = 'glove.6B.100d.txt'
+GLOVE_URL = 'https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip'
 
 def argparser():
     p = argparse.ArgumentParser()
@@ -99,9 +103,15 @@ def compute_tf_idf(input):
 
 def download_glove():
     if not os.path.exists('data/{}'.format(GLOVE)):
-        import wget
-        wget.download('https://storage.googleapis.com/deep-learning-cookbook/'+GLOVE,
-                        'data/'+GLOVE)
+        # The official archive (862MB) holds all dimensions. Only the 100d file is kept.
+        # Work in a temporary folder, so an interrupted run does not leave a partial file.
+        print('[Glove] Downloading 862MB...')
+        with tempfile.TemporaryDirectory(prefix='tmp.', dir='data') as tmp:
+            archive = os.path.join(tmp, 'glove.6B.zip')
+            urllib.request.urlretrieve(GLOVE_URL, archive)
+            with zipfile.ZipFile(archive) as f:
+                f.extract(GLOVE, tmp)
+            os.replace(os.path.join(tmp, GLOVE), 'data/{}'.format(GLOVE))
         print('[Glove] Downloaded to : data/{}'.format(GLOVE))
 
 def preprocessing(input, clean_drop=False):

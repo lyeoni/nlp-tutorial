@@ -54,7 +54,7 @@ $ python -c "import nltk; nltk.download('punkt_tab')"
 
 ### 1. Build Corpus
 #### Download news category dataset from Kaggle
-News Category Dataset contains around 200k news headlines/short descriptions from the year 2012 to 2018 obatined from HuffPost. Download this dataset from [Kaggle](https://www.kaggle.com/rmisra/news-category-dataset), unzip into the `corpus` directory.
+News Category Dataset contains around 200k news headlines/short descriptions from the year 2012 to 2018 obatined from HuffPost. Download this dataset from [Kaggle](https://www.kaggle.com/rmisra/news-category-dataset), unzip into the `corpus` directory. Kaggle now provides a newer version (`News_Category_Dataset_v3.json`), so use that file name in the commands below. The numbers on this page come from the older `v2` file.
 ```
 $ mkdir corpus
 $ unzip news-category-dataset.zip -d corpus
@@ -85,7 +85,7 @@ ENTERTAINMENT   Will Smith Joins Diplo And Nicky Jam For The 2018 World Cups Off
 ```
 
 #### Shuffle & Split corpus into train and valid subsets.
-Now, we need to split this clean corpus to train-set, valid-set. We have 200,853 samples in corpus. Here it is divided by a ratio of 8:2.
+Now, we need to split this clean corpus to train-set, valid-set. We have 200,853 samples in corpus. Here it is divided by a ratio of 8:2. The `v3` file has 209,527 samples, so use 167622 and 41905 lines instead.
 
 ```
 $ cat corpus/corpus.clean.txt | shuf > corpus/corpus.shuf.txt
@@ -131,6 +131,7 @@ Loading 39452 word vectors(dim=100)...
 Vocabulary size:  42765
 Vocabulary saved to skipgram.vocab.train.pkl
 ```
+For CBoW, use `cbow.vec` and `cbow.vocab.train.pkl` instead.
 
 <br>
 

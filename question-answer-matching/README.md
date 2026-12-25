@@ -76,6 +76,14 @@ CBoW is extremely effective in text classification. For instance, if there are m
 
 ## Usage
 
+### 0. Download data
+`Posts.xml` is not stored in this repository. Download it from the [Stack Exchange data dump](https://archive.org/details/stackexchange) (156MB archive, [CC BY-SA](https://stackoverflow.com/help/licensing)) with the script below. The script needs `curl` and `7z` or `bsdtar` (included in macOS). GloVe vectors (862MB) are downloaded on the first run of preprocessing.
+```
+$ ./download_data.sh
+```
+
+The current dump is larger than the one used for the results on this page (130,002 records instead of 91,517). `data/trained_model_parameters/model.pth` only fits the vocabulary of the original dump, so train a new model before running the evaluation.
+
 ### 1. Data loading
 Because the data from Stack Exchange has been saved as xml, we use **beautifulsoup4** and **lxml parser**. Install them with the other dependencies (tested with Python 3.10 on macOS (Apple Silicon, CPU)).
 ```
@@ -89,7 +97,7 @@ example usage:
 $ python dataLoader.py
 ```
 
-The dataset contains 91,517 records, and each record contains 5 attributes: **title(question)**, **body(answer)**, tags , post type id, view count. Here we will mainly use title, body. Below table shows that the first 5 lines of our dataset.
+The original dataset contained 91,517 records, and each record contains 5 attributes: **title(question)**, **body(answer)**, tags , post type id, view count. Here we will mainly use title, body. Below table shows that the first 5 lines of our dataset.
 
 <p align="left">
 <img src="https://github.com/lyeoni/nlp-tutorial/blob/master/question-answer-matching/data/images/result-dataloader.png" />

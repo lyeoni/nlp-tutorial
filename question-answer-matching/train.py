@@ -90,7 +90,7 @@ class QuestionAnswerDataset(Dataset):
     def indexesFromSentences(self, sentences):
         indexes = []
         for sentence in sentences.splitlines():
-            sentence = tokenizer.normalizeString(sentence)
+            sentence = self.tokenizer.normalizeString(sentence)
             indexes += [self.tokenizer.word2index[word] for word in sentence.split(' ')]
             padded_indexes = self.padSequences(indexes) # padding
         
