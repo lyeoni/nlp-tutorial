@@ -361,7 +361,7 @@ tgt_ids: tensor([[2]], device='cuda:0')
 I'll do anything for him.
 ```
 
-### Visualizaing Multi-Head Attention
+### Visualizing Multi-Head Attention
 As the transformer decoder translates the word "_him", attention heads are focusing most on "_lui". Actually, "_lui" means "him".
 <p align="center"><img width= 500 src="images/attention_visualize1.png"></p>
 

@@ -3,3 +3,7 @@
 *.npy
 *.vec
 *.part
+
+# Python
+.venv/
+__pycache__/

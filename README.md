@@ -1,62 +1,109 @@
 # NLP Tutorial
-[![LICENSE](https://img.shields.io/github/license/lyeoni/nlp-tutorial?style=flat-square)](https://github.com/lyeoni/nlp-tutorial/blob/master/LICENSE)
+
+[![License](https://img.shields.io/github/license/lyeoni/nlp-tutorial?style=flat-square)](LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/lyeoni/nlp-tutorial?style=flat-square)](https://github.com/lyeoni/nlp-tutorial/issues)
 [![GitHub stars](https://img.shields.io/github/stars/lyeoni/nlp-tutorial?style=flat-square&color=important)](https://github.com/lyeoni/nlp-tutorial/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/lyeoni/nlp-tutorial?style=flat-square&color=blueviolet)](https://github.com/lyeoni/nlp-tutorial/network/members)
 
-A list of NLP(Natural Language Processing) tutorials built on PyTorch.
-<br><br>
+Step-by-step NLP (Natural Language Processing) tutorials for simple real-world tasks, built on [PyTorch](https://pytorch.org).
+Each tutorial explains the model, then walks through preprocessing, training and evaluation with short, commented code.
+
 <p align="center">
-<img width="350" src="https://raw.githubusercontent.com/pytorch/pytorch/master/docs/source/_static/img/pytorch-logo-dark.png"  align="middle">
+<img width="600" src="translation-transformer/images/attention_visualize2.png" alt="Attention heads of the translation Transformer">
+<br>
+<em>Translating "Je ferai n'importe quoi pour lui." The decoder looks at "n'importe" when it writes "anything".</em>
 </p>
 
-## Table of Contents
-A step-by-step tutorial on how to implement and adapt to the simple real-word NLP task.
+## Contents
 
-Trained weights and word vectors are not stored on `master`. Download them from the [v1.0.0](https://github.com/lyeoni/nlp-tutorial/releases/tag/v1.0.0) tag when you need them:
-```
-$ git clone --depth 1 https://github.com/lyeoni/nlp-tutorial.git
-$ cd nlp-tutorial
-$ python download_weights.py --list
-$ python download_weights.py neural-machine-translation/nmt
-```
-If you cloned this repository before, `git pull` removes the old copies of these files. Run the script to get them back. If `git pull` stops because you changed one of them, back up your file first.
+- [Tutorials](#tutorials)
+- [Getting Started](#getting-started)
+- [Trained Weights](#trained-weights)
+- [Contributing](#contributing)
+- [License](#license)
 
-Git ignores these files, so checking out `v1.0.0` can overwrite weights that you trained at the same paths. Back them up first.
-
+## Tutorials
 
 ### Text Classification
 
-#### [News Category Classification](https://github.com/lyeoni/nlp-tutorial/tree/master/news-category-classifcation)
-This repo provides a simple PyTorch implementation of Text Classification, with simple annotation. Here we use _Huffpost_ news corpus including corresponding category. The classification model trained on this dataset identify the category of news article based on their headlines and descriptions.
-<br>**_Keyword_:** _CBoW, LSTM, fastText, Text cateogrization_<br>
+| Tutorial | Model | Dataset | Result |
+|---|---|---|---|
+| [News Category Classification](news-category-classifcation) | CBoW, LSTM, fastText | [HuffPost news](https://www.kaggle.com/rmisra/news-category-dataset) | 64.56% validation accuracy |
+| [IMDb Movie Review Classification](text-classification-transformer) | [Transformer](https://arxiv.org/abs/1706.03762) encoder | IMDb movie reviews | 85.5% validation accuracy |
+| [Question-Answer Matching](question-answer-matching) | TF-IDF, CBoW, LSTM | Stack Exchange (travel) | [Similar questions](question-answer-matching#intrinsic-evaluation) |
+| [Movie Review Classification (Korean)](movie-rating-classification) | [TextCNN](https://arxiv.org/abs/1408.5882) (Keras) | Korean movie reviews | [Notebook](movie-rating-classification/ipython_notebook/train.ipynb) |
 
-#### [IMDb Movie Review Classification](https://github.com/lyeoni/nlp-tutorial/tree/master/text-classification-transformer)
-This text classification tutorial trains a transformer model on the IMDb movie review dataset for sentiment analysis. It provides a simple PyTorch implementation, with simple annotation.
-<br>**_Keyword_:** _Transformer, Sentiment analysis_<br>
+### Machine Translation
 
-#### [Question-Answer Matching](https://github.com/lyeoni/nlp-tutorial/tree/master/question-answer-matching)
-This repo provides a simple PyTorch implementation of Question-Answer matching. Here we use the corpus from _Stack Exchange_ to build embeddings for entire questions. Using those embeddings, we find similar questions for a given question, and show the corresponding answers to those I found.
-<br>**_Keyword_:** _CBoW, TF-IDF, LSTM with variable-length seqeucnes_<br>
+| Tutorial | Model | Dataset | Result |
+|---|---|---|---|
+| [French to English - seq2seq](neural-machine-translation) | LSTM with [attention](https://arxiv.org/abs/1508.04025), fastText | French-English sentence pairs | 55.31 BLEU |
+| [French to English - Transformer](translation-transformer) | [Transformer](https://arxiv.org/abs/1706.03762), SentencePiece | French-English sentence pairs | [Attention maps](translation-transformer#visualizing-multi-head-attention) |
 
-#### [Movie Review Classification (Korean NLP)](https://github.com/lyeoni/nlp-tutorial/tree/master/movie-rating-classification)
-This repo provides a simple Keras implementation of TextCNN for Text Classification. Here we use the _movie review_ corpus written in Korean. The model trained on this dataset identify the sentiment based on review text.
-<br>**_Keyword_:** _TextCNN, Sentiment analysis_<br>
+The results come from the original training runs. The tutorial pages show the settings.
 
-<br>
+### Language Modeling
 
-### Neural Machine Translation
-#### [English to French Translation - seq2seq](https://github.com/lyeoni/nlp-tutorial/tree/master/neural-machine-translation)
-This neural machine translation tutorial trains a seq2seq model on a set of many thousands of English to French translation pairs to translate from English to French. It provides an intrinsic/extrinsic comparison of various sequence-to-sequence (seq2seq) models in translation.
-<br>**_Keyword_:** _sequence to seqeunce network(seq2seq), Attention, Autoregressive, Teacher-forcing_<br>
+[Pretraining for Language Understanding](https://github.com/lyeoni/pretraining-for-language-understanding) is a separate repository. It trains unidirectional and bidirectional language models on Wikipedia.
 
-#### [French to English Translation - Transformer](https://github.com/lyeoni/nlp-tutorial/tree/master/translation-transformer)
-This neural machine translation tutorial trains a Transformer model on a set of many thousands of French to English translation pairs to translate from French to English. It provides a simple PyTorch implementation, with simple annotation.
-<br>**_Keyword_:** _Transformer, SentencePiece_<br>
+## Getting Started
 
-<br>
+The tutorials were tested with Python 3.10. Each one has its own `requirements.txt`, so use a separate virtual environment for each tutorial.
 
-### Natural Language Understanding
-#### [Neural Language Model](https://github.com/lyeoni/pretraining-for-language-understanding)
-This repo provides a simple PyTorch implementation of Neural Language Model for natural language understanding. Here we implement unidirectional/bidirectional language models, and pre-train language representations from unlabeled text (_Wikipedia_ corpus).
-<br>**_Keyword_:** _Autoregressive language model, Perplexity_<br>
+This example translates French to English with a trained model. The dataset is already in the repository, and the download is about 210MB.
+
+```bash
+git clone --depth 1 https://github.com/lyeoni/nlp-tutorial.git
+cd nlp-tutorial
+
+python3.10 -m venv .venv
+source .venv/bin/activate
+pip install -r neural-machine-translation/requirements.txt
+
+W=neural-machine-translation/nmt
+python scripts/download_weights.py $W/input_emb_matrix.npy $W/output_emb_matrix.npy \
+    $W/trained_model_parameters/encoder-n_layers2-hidden600-tf1-epochs10.pth \
+    $W/trained_model_parameters/decoder-n_layers2-hidden600-tf1-epochs10.pth
+
+cd $W
+python evaluate.py \
+    --encoder trained_model_parameters/encoder-n_layers2-hidden600-tf1-epochs10.pth \
+    --decoder trained_model_parameters/decoder-n_layers2-hidden600-tf1-epochs10.pth
+```
+
+```
+Source:	j ai hate d avoir de tes nouvelles .
+Answer:	i am looking forward to hearing from you soon .
+Translate: i look forward to hearing from you .
+```
+
+The script translates all 19,522 test sentences and prints the BLEU score at the end. This takes about 12 minutes on an Apple Silicon CPU. Press Ctrl+C to stop earlier.
+
+To train a model yourself, follow the README of the tutorial.
+
+## Trained Weights
+
+Trained weights and word vectors are not stored on `master`. The script downloads them from the [v1.0.0](https://github.com/lyeoni/nlp-tutorial/releases/tag/v1.0.0) tag, checks them, and saves them where the tutorials expect them.
+
+```bash
+python scripts/download_weights.py --list                          # show all files
+python scripts/download_weights.py neural-machine-translation/nmt  # one directory
+python scripts/download_weights.py                                 # everything (1.3GB)
+```
+
+<details>
+<summary>If you cloned this repository before the weights were moved</summary>
+
+- `git pull` removes the old copies of these files. Run the script to get them back.
+- If `git pull` stops because you changed one of the files, back up your file first.
+- Git ignores these files, so checking out `v1.0.0` can overwrite weights that you trained at the same paths. Back them up first.
+
+</details>
+
+## Contributing
+
+Questions, bug reports and fixes are welcome. Please open an [issue](https://github.com/lyeoni/nlp-tutorial/issues) or a pull request. For a bug, include your Python and library versions and the full error message.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
