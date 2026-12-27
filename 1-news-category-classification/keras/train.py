@@ -1,7 +1,6 @@
 import matplotlib
 matplotlib.use('Agg')
 import argparse
-import pickle
 import pandas as pd
 import numpy as np
 from keras.layers import Input, Embedding, Conv1D, MaxPooling1D, Dropout, Concatenate, Flatten, Dense
@@ -115,8 +114,3 @@ if __name__ == "__main__":
     # save model
     model.save('model_'+current+'.h5')
     print('MODEL SAVED')
-
-    # save tokenizer and category names for predict.py
-    with open('tokenizer_'+current+'.pkl', 'wb') as f:
-        pickle.dump((loader.tokenizer, loader.category_dict), f)
-    print('TOKENIZER SAVED')
