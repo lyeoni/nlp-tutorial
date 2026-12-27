@@ -137,8 +137,8 @@ def trainiters(pairs, encoder, decoder, n_iters,
     print_loss_total, plot_loss_total = 0, 0
 
     train_pairs, test_pairs = train_test_split(pairs, test_size=0.15, random_state=train_pairs_seed)
-    train_pairs *= n_iters//len(train_pairs)
-    train_pairs += [random.choice(train_pairs) for i in range(n_iters%len(train_pairs))]
+    n_repeats, n_rest = divmod(n_iters, len(train_pairs))
+    train_pairs = train_pairs * n_repeats + random.sample(train_pairs, n_rest)
     train_pairs = [tensorsFromPair(pair) for pair in train_pairs]
     # |train_pairs| = (n_iters, 2, sentence_length, 1) # eng, fra
 
