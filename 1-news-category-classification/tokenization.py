@@ -12,10 +12,10 @@ class Vocab(object):
         self.stoi, self.itos, self.freqs = {}, {}, {}
 
         # Initialize with special tokens
-        for sti, special_token in enumerate([self.unk_token, self.bos_token, self.eos_token, self.pad_token]):
-             if special_token: 
-                 self.stoi[special_token] = sti
-                 self.itos[sti] = special_token
+        special_tokens = [self.unk_token, self.bos_token, self.eos_token, self.pad_token]
+        for sti, special_token in enumerate(filter(None, special_tokens)):
+            self.stoi[special_token] = sti
+            self.itos[sti] = special_token
 
     def build(self):
         # If the token doesn't appear in the vocabulary at least once
