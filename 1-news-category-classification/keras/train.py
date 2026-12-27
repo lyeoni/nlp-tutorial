@@ -1,11 +1,11 @@
 import matplotlib
 matplotlib.use('Agg')
 import argparse
+import pickle
 import pandas as pd
 import numpy as np
 from keras.layers import Input, Embedding, Conv1D, MaxPooling1D, Dropout, Concatenate, Flatten, Dense
 from keras.models import Model
-from keras.initializers import Constant
 import matplotlib.pyplot as plt
 import scikitplot as skplt
 import data_loader
@@ -43,7 +43,7 @@ def argparser():
 def build_model():
     inputs = Input(shape=(loader.max_corpus_len,), dtype='int32')
     embedding = Embedding(loader.max_word_num+1, loader.embedding_dim,
-                         embeddings_initializer = Constant(loader.embedding_matrix),
+                         weights = [loader.embedding_matrix],
                          input_length=loader.max_corpus_len, trainable=False)(inputs)
 
     stacks = []
@@ -115,3 +115,8 @@ if __name__ == "__main__":
     # save model
     model.save('model_'+current+'.h5')
     print('MODEL SAVED')
+
+    # save tokenizer and category names for predict.py
+    with open('tokenizer_'+current+'.pkl', 'wb') as f:
+        pickle.dump((loader.tokenizer, loader.category_dict), f)
+    print('TOKENIZER SAVED')

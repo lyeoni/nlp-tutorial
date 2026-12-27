@@ -63,6 +63,7 @@ class DataLoader():
         self.train = None
         self.text = None
         self.category_dict = None
+        self.tokenizer = None
     
     def token_to_index(self, tokenized_corpus, maximum_word_num):
         tokenizer = Tokenizer(num_words = maximum_word_num+1, oov_token='UNK')
@@ -74,6 +75,7 @@ class DataLoader():
         tokenizer.word_index = {word:index for word, index in tokenizer.word_index.items() if index <= maximum_word_num}
         
         vocabulary = tokenizer.word_index
+        self.tokenizer = tokenizer
         
         print('number of unique tokens: {}'.format(len(vocabulary)))
         

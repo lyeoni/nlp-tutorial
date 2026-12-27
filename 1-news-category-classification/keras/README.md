@@ -94,3 +94,10 @@ structure:
   └── data_loader.py
 ```
 You may also need to change the argument parameters in code.
+
+### 4. Prediction
+`train.py` saves the model and the tokenizer. Use both files to classify a new text. It prints the three most likely categories.
+```
+$ python predict.py -model model_20261227180012.h5 -tokenizer tokenizer_20261227180012.pkl -text "Congress will vote on the election bill."
+```
+Write a text similar to the training corpus. The default corpus is `short_description`, not the headline.
